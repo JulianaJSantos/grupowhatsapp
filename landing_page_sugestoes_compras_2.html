@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sugestões de Compras - Melhores Ofertas Todos os Dias</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #FF8C42 0%, #D4673C 100%);
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            color: white;
+            padding: 40px 20px 30px;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #FFC107;
+            color: #5C4033;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Main Content */
+        .main {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .benefits {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        .benefits li {
+            padding: 15px 0;
+            padding-left: 45px;
+            position: relative;
+            font-size: 1.05rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .benefits li:last-child {
+            border-bottom: none;
+        }
+
+        .benefits li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #FF6B35;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .platforms {
+            background: #FFF5E6;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 30px 0;
+            text-align: center;
+            border: 2px solid #FFD700;
+        }
+
+        .platforms h3 {
+            color: #FF6B35;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .platforms p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #FF6B35 0%, #FF8C42 100%);
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.15rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.5);
+        }
+
+        .cta-button:active {
+            transform: translateY(0);
+        }
+
+        /* Social Proof */
+        .social-proof {
+            background: #FFF5E6;
+            border-left: 4px solid #FF6B35;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+            font-size: 0.95rem;
+            color: #333;
+        }
+
+        .social-proof strong {
+            color: #FF6B35;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .social-links {
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 0.9rem;
+            border-bottom: 1px solid white;
+        }
+
+        .social-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Testimonial Section */
+        .testimonials {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .testimonial {
+            background: #FFF5E6;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            border-left: 3px solid #FF6B35;
+        }
+
+        .testimonial-star {
+            color: #FFC107;
+            margin-bottom: 8px;
+        }
+
+        /* Urgency */
+        .urgency {
+            background: #FFE5E5;
+            border: 2px solid #FF6B6B;
+            color: #C92A2A;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 25px 0;
+            text-align: center;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .main {
+                padding: 25px 20px;
+            }
+
+            .cta-button {
+                font-size: 1rem;
+                padding: 16px;
+            }
+        }
+
+        /* Animation */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .cta-button {
+            animation: pulse 2s infinite;
+        }
+
+        .highlight {
+            background: #FFC107;
+            color: #5C4033;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="badge">🔥 OFERTAS INCRÍVEIS DIARIAMENTE</div>
+            <h1>Sugestões de Compras Inteligentes</h1>
+            <p>Descobra os melhores produtos e promoções <span class="highlight">ANTES DOS OUTROS</span></p>
+        </div>
+
+        <div class="main">
+            <h2 style="color: #5C4033; margin-bottom: 20px; font-size: 1.4rem;">Por que se juntar ao nosso grupo?</h2>
+
+            <ul class="benefits">
+                <li><strong>Promoções Exclusivas</strong> - Ofertas que não encontra em outros lugares</li>
+                <li><strong>Sugestões de Compras</strong> - Produtos selecionados e testados por especialistas</li>
+                <li><strong>Múltiplas Plataformas</strong> - Acesso a ofertas de Mercado Livre, Shopee, Amazon e mais</li>
+                <li><strong>Economia Garantida</strong> - Economize de forma inteligente com nossas recomendações</li>
+                <li><strong>Cupons de Desconto</strong> - Códigos exclusivos para economizar ainda mais</li>
+                <li><strong>Achadinhos Selecionados</strong> - Produtos especiais com melhor custo-benefício</li>
+            </ul>
+
+            <div class="urgency">
+                ⏰ Faça parte desse grupo exclusivo de compradores inteligentes agora mesmo!
+            </div>
+
+            <div class="platforms">
+                <h3>🛒 Onde encontramos as melhores ofertas:</h3>
+                <p>
+                    Mercado Livre • Shopee • Amazon • Shein • Magazine Luiza • AliExpress • CEA • Natura • Kiwify • B4You
+                </p>
+            </div>
+
+            <a href="https://chat.whatsapp.com/FiUhdXe2OjiGo5j7APhhlY?s=cl&p=a&ilr=4" class="cta-button">
+                ✓ ENTRAR NO GRUPO DO WHATSAPP
+            </a>
+
+            <div class="social-proof">
+                <strong>💬 O que nossos membros dizem:</strong><br><br>
+                "Já economizei mais de R$500 em um mês seguindo as sugestões!" - Maria S.<br><br>
+                "Adorei a qualidade das recomendações, todos os produtos que comprei foram ótimos!" - João P.
+            </div>
+
+            <div class="testimonials">
+                <h3 style="color: #5C4033; margin-bottom: 15px; text-align: center;">⭐ Avaliações do Grupo</h3>
+                
+                <div class="testimonial">
+                    <div class="testimonial-star">★★★★★</div>
+                    "Entrei no grupo e já economizei bastante! As promoções são reais e chegam rapidinho"
+                    <p style="margin-top: 8px; font-size: 0.85rem; color: #666;">- Ana Lima</p>
+                </div>
+
+                <div class="testimonial">
+                    <div class="testimonial-star">★★★★★</div>
+                    "Melhor decisão que tomei! Agora nunca mais compro sem consultar o grupo primeiro"
+                    <p style="margin-top: 8px; font-size: 0.85rem; color: #666;">- Carlos Mendes</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Não perca nenhuma oportunidade de economia!</p>
+            <div class="social-links">
+                <a href="https://instagram.com/sugestaodecompraa" target="_blank">📷 Instagram</a>
+                <a href="https://tiktok.com/@sugestaodecompraa" target="_blank">🎵 TikTok</a>
+                <a href="https://threads.net/@sugestacompraa" target="_blank">💬 Threads</a>
+            </div>
+            <p style="margin-top: 20px; font-size: 0.8rem; opacity: 0.7;">© 2024 Sugestões de Compras - Todos os direitos reservados</p>
+        </div>
+    </div>
+</body>
+</html>
